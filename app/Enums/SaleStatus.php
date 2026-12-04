@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Enums;
+
+enum SaleStatus: string
+{
+    case Completed = 'completed';
+    case Returned = 'returned';
+    case Cancelled = 'cancelled';
+}

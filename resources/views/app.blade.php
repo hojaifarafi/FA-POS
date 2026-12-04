@@ -1,0 +1,1 @@
+/home/hojaifa/Desktop/FA_POS/ui/dist/index.html
