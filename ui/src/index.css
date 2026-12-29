@@ -37,25 +37,64 @@
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  @page {
+    size: auto;
+    margin: 12mm;
   }
 
-  #printable-invoice,
-  #printable-invoice * {
-    visibility: visible;
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html body.invoice-print-active,
+  html body.invoice-print-active[data-scroll-locked] {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body.invoice-print-active > :not(#printable-invoice) {
+    display: none !important;
   }
 
   #printable-invoice {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 16px;
-    background: #ffffff;
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
+  }
+
+  #printable-invoice table {
+    page-break-inside: auto;
+  }
+
+  #printable-invoice thead {
+    display: table-header-group;
+  }
+
+  #printable-invoice tr,
+  #printable-invoice .invoice-totals,
+  #printable-invoice .invoice-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .no-print {
